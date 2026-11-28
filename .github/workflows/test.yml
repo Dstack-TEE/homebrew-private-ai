@@ -23,8 +23,8 @@ jobs:
           TAP_NAME: dstack-tee/private-ai
         run: |
           brew style "$REPOSITORY_PATH/Formula/private-ai-proxy.rb" "$REPOSITORY_PATH/Casks/private-ai-proxy.rb"
-          brew audit --strict --formula "$TAP_NAME/private-ai-proxy"
-          brew audit --strict --cask "$TAP_NAME/private-ai-proxy"
+          brew audit --strict --online --formula "$TAP_NAME/private-ai-proxy"
+          brew audit --strict --online --cask "$TAP_NAME/private-ai-proxy"
 
   formula:
     strategy:
@@ -73,4 +73,4 @@ jobs:
           brew install --cask "$TAP_NAME/private-ai-proxy"
           brew list --cask "$TAP_NAME/private-ai-proxy"
           test -d "/Applications/Private AI Proxy.app"
-          brew uninstall --cask "$TAP_NAME/private-ai-proxy"
+          brew uninstall --zap --cask "$TAP_NAME/private-ai-proxy"

@@ -102,6 +102,23 @@ def formula(version: str, checksums: dict[str, str]) -> str:
     bin.install_symlink libexec/"private-ai-proxy" => "aci"
   end
 
+  service do
+    run [opt_libexec/"private-ai-proxy-service", "--supervised"]
+    keep_alive true
+  end
+
+  def caveats
+    <<~EOS
+      Enable the supervised login service with:
+        pap service enable
+
+      Before uninstalling while login supervision is enabled, run:
+        pap --yes service disable --for-uninstall
+        pap --yes service stop
+        pap --yes stop --offline --for-uninstall
+    EOS
+  end
+
   test do
     assert_equal "private-ai-proxy #{{version}}", shell_output("#{{bin}}/pap --version").strip
     assert_predicate libexec/"private-ai-proxy-service", :executable?
@@ -126,10 +143,49 @@ def cask(version: str, checksums: dict[str, str]) -> str:
   desc "Local verified proxy for private AI applications"
   homepage "https://redpill.ai/private-ai-gateway"
 
+  livecheck do
+    skip "Stable versions are published by the upstream release feed"
+  end
+
   auto_updates true
-  depends_on :macos
+  depends_on macos: :ventura
 
   app "Private AI Proxy.app"
+
+  uninstall launchctl: "org.dstack.private-ai-proxy.backend",
+            quit:      "org.dstack.private-ai-proxy",
+            script:    {{
+              executable: "/bin/sh",
+              args:       [
+                "-c",
+                <<~SH,
+                  app="#{{appdir}}/Private AI Proxy.app/Contents/MacOS/private-ai-proxy"
+                  if output=$("$app" --yes service disable --for-uninstall 2>&1); then
+                    printf '%s\\n' "$output"
+                  elif printf '%s\\n' "$output" | grep -q "unexpected argument '--for-uninstall'"; then
+                    "$app" --yes service disable
+                  else
+                    printf '%s\\n' "$output" >&2
+                    exit 1
+                  fi
+                  "$app" --yes service stop
+                  if output=$("$app" --yes stop --offline --for-uninstall 2>&1); then
+                    printf '%s\\n' "$output"
+                  elif printf '%s\\n' "$output" | grep -q "unexpected argument '--for-uninstall'"; then
+                    "$app" --yes stop --offline
+                  else
+                    printf '%s\\n' "$output" >&2
+                    exit 1
+                  fi
+                SH
+              ],
+            }}
+
+  zap trash: [
+    "~/.config/private-ai-proxy",
+    "~/Library/Application Support/org.dstack.private-ai-proxy",
+    "~/Library/LaunchAgents/org.dstack.private-ai-proxy.backend.plist",
+  ]
 end
 '''
 
