@@ -74,3 +74,12 @@ jobs:
               --title "private-ai-proxy $VERSION" \
               --body "Update the Formula and Cask from the versioned desktop-v$VERSION release and its published SHA256SUMS."
           fi
+      - name: Enable auto-merge after checks pass
+        if: steps.commit.outputs.pr == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          BRANCH: automation/private-ai-proxy-${{ steps.release.outputs.version }}
+        run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          test -n "$number"
+          gh pr merge "$number" --auto --squash --delete-branch

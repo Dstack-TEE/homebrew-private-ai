@@ -31,6 +31,18 @@ class PrivateAiProxy < Formula
     bin.install_symlink libexec/"private-ai-proxy" => "aci"
   end
 
+  def caveats
+    <<~EOS
+      Enable the supervised login service with:
+        pap service enable
+
+      Before uninstalling while login supervision is enabled, run:
+        pap --yes service disable
+        pap --yes service stop
+        pap --yes stop --offline
+    EOS
+  end
+
   test do
     assert_equal "private-ai-proxy #{version}", shell_output("#{bin}/pap --version").strip
     assert_predicate libexec/"private-ai-proxy-service", :executable?
