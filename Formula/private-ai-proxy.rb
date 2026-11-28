@@ -31,20 +31,15 @@ class PrivateAiProxy < Formula
     bin.install_symlink libexec/"private-ai-proxy" => "aci"
   end
 
-  service do
-    run [opt_libexec/"private-ai-proxy-service", "--supervised"]
-    keep_alive true
-  end
-
   def caveats
     <<~EOS
       Enable the supervised login service with:
         pap service enable
 
       Before uninstalling while login supervision is enabled, run:
-        pap --yes service disable --for-uninstall
+        pap --yes service disable
         pap --yes service stop
-        pap --yes stop --offline --for-uninstall
+        pap --yes stop --offline
     EOS
   end
 

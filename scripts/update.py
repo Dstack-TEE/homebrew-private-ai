@@ -15,6 +15,11 @@ VERSION_PATTERN = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 CHECKSUM_PATTERN = re.compile(r"^([0-9a-f]{64})  ([^/]+)$")
 ROOT = Path(__file__).resolve().parents[1]
 
+# Set this to the first stable release that supports the uninstall cleanup
+# flags. Until that release is published, generated definitions use the
+# command forms supported by the current stable release.
+FIRST_UNINSTALL_FLAG_VERSION: str | None = None
+
 
 def fetch(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "homebrew-private-ai-updater"})
@@ -62,6 +67,14 @@ def require(checksums: dict[str, str], filename: str) -> str:
         raise SystemExit(f"release checksums do not contain {filename}") from error
 
 
+def uninstall_flag(version: str) -> str:
+    if FIRST_UNINSTALL_FLAG_VERSION is None:
+        return ""
+    current = tuple(int(part) for part in version.split("."))
+    first = tuple(int(part) for part in FIRST_UNINSTALL_FLAG_VERSION.split("."))
+    return " --for-uninstall" if current >= first else ""
+
+
 def formula(version: str, checksums: dict[str, str]) -> str:
     release_url = f"https://github.com/{REPOSITORY}/releases/download/desktop-v{version}"
     assets = {
@@ -69,6 +82,7 @@ def formula(version: str, checksums: dict[str, str]) -> str:
         for platform in ("macos-arm64", "macos-x64", "linux-arm64", "linux-x64")
     }
     hashes = {platform: require(checksums, filename) for platform, filename in assets.items()}
+    flag = uninstall_flag(version)
     return f'''class PrivateAiProxy < Formula
   desc "Local proxy and CLI for Attested Confidential Inference"
   homepage "https://github.com/{REPOSITORY}"
@@ -102,20 +116,15 @@ def formula(version: str, checksums: dict[str, str]) -> str:
     bin.install_symlink libexec/"private-ai-proxy" => "aci"
   end
 
-  service do
-    run [opt_libexec/"private-ai-proxy-service", "--supervised"]
-    keep_alive true
-  end
-
   def caveats
     <<~EOS
       Enable the supervised login service with:
         pap service enable
 
       Before uninstalling while login supervision is enabled, run:
-        pap --yes service disable --for-uninstall
+        pap --yes service disable{flag}
         pap --yes service stop
-        pap --yes stop --offline --for-uninstall
+        pap --yes stop --offline{flag}
     EOS
   end
 
@@ -131,6 +140,7 @@ end
 def cask(version: str, checksums: dict[str, str]) -> str:
     arm_asset = f"private-ai-proxy-{version}-macos-arm64.dmg"
     intel_asset = f"private-ai-proxy-{version}-macos-x64.dmg"
+    flag = uninstall_flag(version)
     return f'''cask "private-ai-proxy" do
   arch arm: "arm64", intel: "x64"
 
@@ -153,39 +163,31 @@ def cask(version: str, checksums: dict[str, str]) -> str:
   app "Private AI Proxy.app"
 
   uninstall launchctl: "org.dstack.private-ai-proxy.backend",
-            quit:      "org.dstack.private-ai-proxy",
-            script:    {{
-              executable: "/bin/sh",
-              args:       [
-                "-c",
-                <<~SH,
-                  app="#{{appdir}}/Private AI Proxy.app/Contents/MacOS/private-ai-proxy"
-                  if output=$("$app" --yes service disable --for-uninstall 2>&1); then
-                    printf '%s\\n' "$output"
-                  elif printf '%s\\n' "$output" | grep -q "unexpected argument '--for-uninstall'"; then
-                    "$app" --yes service disable
-                  else
-                    printf '%s\\n' "$output" >&2
-                    exit 1
-                  fi
-                  "$app" --yes service stop
-                  if output=$("$app" --yes stop --offline --for-uninstall 2>&1); then
-                    printf '%s\\n' "$output"
-                  elif printf '%s\\n' "$output" | grep -q "unexpected argument '--for-uninstall'"; then
-                    "$app" --yes stop --offline
-                  else
-                    printf '%s\\n' "$output" >&2
-                    exit 1
-                  fi
-                SH
-              ],
-            }}
+            quit:      "org.dstack.private-ai-proxy"
 
-  zap trash: [
-    "~/.config/private-ai-proxy",
-    "~/Library/Application Support/org.dstack.private-ai-proxy",
-    "~/Library/LaunchAgents/org.dstack.private-ai-proxy.backend.plist",
-  ]
+  zap early_script: {{
+        executable: "/bin/sh",
+        args:       [
+          "-c",
+          <<~SH,
+            app="#{{appdir}}/Private AI Proxy.app/Contents/MacOS/private-ai-proxy"
+            "$app" --yes service disable{flag} || true
+            "$app" --yes service stop
+            "$app" --yes stop --offline{flag}
+          SH
+        ],
+      }},
+      trash:        [
+        "~/.config/private-ai-proxy",
+        "~/Library/Application Support/org.dstack.private-ai-proxy",
+        "~/Library/LaunchAgents/org.dstack.private-ai-proxy.backend.plist",
+      ]
+
+  caveats <<~EOS
+    A regular uninstall removes the app and its login agent but preserves
+    agent configuration. Use `brew uninstall --zap --cask private-ai-proxy`
+    to restore agent configuration and remove Private AI Proxy data.
+  EOS
 end
 '''
 

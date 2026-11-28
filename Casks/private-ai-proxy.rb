@@ -20,37 +20,29 @@ cask "private-ai-proxy" do
   app "Private AI Proxy.app"
 
   uninstall launchctl: "org.dstack.private-ai-proxy.backend",
-            quit:      "org.dstack.private-ai-proxy",
-            script:    {
-              executable: "/bin/sh",
-              args:       [
-                "-c",
-                <<~SH,
-                  app="#{appdir}/Private AI Proxy.app/Contents/MacOS/private-ai-proxy"
-                  if output=$("$app" --yes service disable --for-uninstall 2>&1); then
-                    printf '%s\n' "$output"
-                  elif printf '%s\n' "$output" | grep -q "unexpected argument '--for-uninstall'"; then
-                    "$app" --yes service disable
-                  else
-                    printf '%s\n' "$output" >&2
-                    exit 1
-                  fi
-                  "$app" --yes service stop
-                  if output=$("$app" --yes stop --offline --for-uninstall 2>&1); then
-                    printf '%s\n' "$output"
-                  elif printf '%s\n' "$output" | grep -q "unexpected argument '--for-uninstall'"; then
-                    "$app" --yes stop --offline
-                  else
-                    printf '%s\n' "$output" >&2
-                    exit 1
-                  fi
-                SH
-              ],
-            }
+            quit:      "org.dstack.private-ai-proxy"
 
-  zap trash: [
-    "~/.config/private-ai-proxy",
-    "~/Library/Application Support/org.dstack.private-ai-proxy",
-    "~/Library/LaunchAgents/org.dstack.private-ai-proxy.backend.plist",
-  ]
+  zap early_script: {
+        executable: "/bin/sh",
+        args:       [
+          "-c",
+          <<~SH,
+            app="#{appdir}/Private AI Proxy.app/Contents/MacOS/private-ai-proxy"
+            "$app" --yes service disable || true
+            "$app" --yes service stop
+            "$app" --yes stop --offline
+          SH
+        ],
+      },
+      trash:        [
+        "~/.config/private-ai-proxy",
+        "~/Library/Application Support/org.dstack.private-ai-proxy",
+        "~/Library/LaunchAgents/org.dstack.private-ai-proxy.backend.plist",
+      ]
+
+  caveats <<~EOS
+    A regular uninstall removes the app and its login agent but preserves
+    agent configuration. Use `brew uninstall --zap --cask private-ai-proxy`
+    to restore agent configuration and remove Private AI Proxy data.
+  EOS
 end
