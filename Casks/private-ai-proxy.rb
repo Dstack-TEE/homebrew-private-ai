@@ -8,7 +8,7 @@ cask "private-ai-proxy" do
   url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v#{version}/private-ai-proxy-#{version}-macos-#{arch}.dmg"
   name "Private AI Proxy"
   desc "Local verified proxy for private AI applications"
-  homepage "https://redpill.ai/private-ai-gateway"
+  homepage "https://redpill.ai/private-ai-proxy"
 
   livecheck do
     skip "Stable versions are published by the upstream release feed"
