@@ -2,6 +2,12 @@
 
 Official Homebrew tap for [Private AI Proxy](https://github.com/Dstack-TEE/private-ai-gateway), the local desktop application and CLI for Attested Confidential Inference.
 
+The tap carries stable releases only and can trail GitHub Releases while a
+tap update is pending. For beta releases, use the native install script or npm
+in the [install guide](https://github.com/Dstack-TEE/private-ai-gateway/blob/main/docs/private-ai-proxy-install.md).
+
+For help with Private AI Proxy, email [support@redpill.ai](mailto:support@redpill.ai).
+
 Install the CLI. `pap` is the preferred command; `private-ai-proxy` and `aci` are also installed:
 
 ```sh
