@@ -1,26 +1,26 @@
 class PrivateAiProxy < Formula
   desc "Local proxy and CLI for Attested Confidential Inference"
   homepage "https://github.com/Dstack-TEE/private-ai-gateway"
-  version "0.12.1"
+  version "0.12.2"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.1/private-ai-proxy-cli-0.12.1-macos-arm64.tar.gz"
-      sha256 "9a0966dc44b90c54ccae018e08523f0bf82e14d5b3b8c2f4b469ac2608cf0f60"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.2/private-ai-proxy-cli-0.12.2-macos-arm64.tar.gz"
+      sha256 "b5eee64d856e6b6fe61a697db20c04f3425cd575a51784abecc31f11200c17fc"
     else
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.1/private-ai-proxy-cli-0.12.1-macos-x64.tar.gz"
-      sha256 "fbd816a3ac2f446a8e2b0f5ae7efec6eb5712d38872eb9b1506355b9419cd170"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.2/private-ai-proxy-cli-0.12.2-macos-x64.tar.gz"
+      sha256 "1b5bb63b0fc49311f2db532155f526d7fbe06a405fdd786f51cc28675cf4be08"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.1/private-ai-proxy-cli-0.12.1-linux-arm64.tar.gz"
-      sha256 "5d8e70fd35bc8428efaf7679c6c26e3beac118bdceeed5bb24d0ffce0b0da210"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.2/private-ai-proxy-cli-0.12.2-linux-arm64.tar.gz"
+      sha256 "4469315d4e915b6945a5818aaf50a67ed61f1ead6c4e01d4f599bc4e86d9d86e"
     else
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.1/private-ai-proxy-cli-0.12.1-linux-x64.tar.gz"
-      sha256 "0b791f092cc919ce472532b0022d98a47ce468ab50174de7142e43a1a19bfe6f"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.2/private-ai-proxy-cli-0.12.2-linux-x64.tar.gz"
+      sha256 "7aabc9ccd7c7d2153cd2651c2a1d25c6a16e22225019f3de2ee87570a4d456fd"
     end
   end
 
