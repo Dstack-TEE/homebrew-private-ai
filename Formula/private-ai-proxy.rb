@@ -1,26 +1,26 @@
 class PrivateAiProxy < Formula
   desc "Local proxy and CLI for Attested Confidential Inference"
   homepage "https://github.com/Dstack-TEE/private-ai-gateway"
-  version "0.12.2"
+  version "0.13.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.2/private-ai-proxy-cli-0.12.2-macos-arm64.tar.gz"
-      sha256 "b5eee64d856e6b6fe61a697db20c04f3425cd575a51784abecc31f11200c17fc"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.13.0/private-ai-proxy-cli-0.13.0-macos-arm64.tar.gz"
+      sha256 "3e920676d2294ce16d8ffad46986c9e8b3048dbaa37692ae4abcb9dd365ae54a"
     else
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.2/private-ai-proxy-cli-0.12.2-macos-x64.tar.gz"
-      sha256 "1b5bb63b0fc49311f2db532155f526d7fbe06a405fdd786f51cc28675cf4be08"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.13.0/private-ai-proxy-cli-0.13.0-macos-x64.tar.gz"
+      sha256 "45956ed7a4d29acfa71a8599337d8e6eba0a72f812e0c88c2bb4424bdf8b1a20"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.2/private-ai-proxy-cli-0.12.2-linux-arm64.tar.gz"
-      sha256 "4469315d4e915b6945a5818aaf50a67ed61f1ead6c4e01d4f599bc4e86d9d86e"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.13.0/private-ai-proxy-cli-0.13.0-linux-arm64.tar.gz"
+      sha256 "aabc311e0f81cbff4d657d79b54275e127b6347648acea511466c38a889df537"
     else
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.12.2/private-ai-proxy-cli-0.12.2-linux-x64.tar.gz"
-      sha256 "7aabc9ccd7c7d2153cd2651c2a1d25c6a16e22225019f3de2ee87570a4d456fd"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.13.0/private-ai-proxy-cli-0.13.0-linux-x64.tar.gz"
+      sha256 "664d4a290533cbc383e168b1e7bdc20fe3cf71cfdcc17438acab04546d7b4883"
     end
   end
 
