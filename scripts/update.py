@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 REPOSITORY = "Dstack-TEE/private-ai-gateway"
-FEED_URL = f"https://github.com/{REPOSITORY}/releases/download/desktop-updates-stable/latest.json"
+FEED_URL = "https://pkg.redpill.ai/desktop/stable/latest.json"
 VERSION_PATTERN = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 CHECKSUM_PATTERN = re.compile(r"^([0-9a-f]{64})  ([^/]+)$")
 ROOT = Path(__file__).resolve().parents[1]
