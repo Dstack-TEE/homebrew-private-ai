@@ -1,26 +1,26 @@
 class PrivateAiProxy < Formula
   desc "Local proxy and CLI for Attested Confidential Inference"
   homepage "https://github.com/Dstack-TEE/private-ai-gateway"
-  version "0.13.0"
+  version "0.14.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.13.0/private-ai-proxy-cli-0.13.0-macos-arm64.tar.gz"
-      sha256 "3e920676d2294ce16d8ffad46986c9e8b3048dbaa37692ae4abcb9dd365ae54a"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.14.0/private-ai-proxy-cli-0.14.0-macos-arm64.tar.gz"
+      sha256 "1cc3ca31edc69086e3d02c11ac6d3b3359663a6a9e64a12d6f02ede67d783db6"
     else
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.13.0/private-ai-proxy-cli-0.13.0-macos-x64.tar.gz"
-      sha256 "45956ed7a4d29acfa71a8599337d8e6eba0a72f812e0c88c2bb4424bdf8b1a20"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.14.0/private-ai-proxy-cli-0.14.0-macos-x64.tar.gz"
+      sha256 "b72033704096f5f5747a45e7cf4378a8ad4c3c422054f29536bbf152a06aa2dd"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.13.0/private-ai-proxy-cli-0.13.0-linux-arm64.tar.gz"
-      sha256 "aabc311e0f81cbff4d657d79b54275e127b6347648acea511466c38a889df537"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.14.0/private-ai-proxy-cli-0.14.0-linux-arm64.tar.gz"
+      sha256 "56a21102068ea905b962228f2217d1608c9144d4cb8da47e95726e0a0f7ec74a"
     else
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.13.0/private-ai-proxy-cli-0.13.0-linux-x64.tar.gz"
-      sha256 "664d4a290533cbc383e168b1e7bdc20fe3cf71cfdcc17438acab04546d7b4883"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.14.0/private-ai-proxy-cli-0.14.0-linux-x64.tar.gz"
+      sha256 "0115248480e02f414fd9684b7fdabe75d3e80d5280bdf2afa11ff12a6c18257d"
     end
   end
 
