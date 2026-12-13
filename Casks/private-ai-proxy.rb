@@ -1,9 +1,9 @@
 cask "private-ai-proxy" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.14.0"
-  sha256 arm:   "ff36dc549155785d92f9ecd7c49da5d7303cc38980ae947f42a188b4728b3756",
-         intel: "b108e4c7299a34a1df66247c47e8bbc34d8eaeea0b5be0225ea4a91b520490cd"
+  version "0.15.0"
+  sha256 arm:   "53209cefea2f13b27eb2dfaa2655047a345d5cad66cab7a2b1a137c1508c5183",
+         intel: "9d9ab4912a72b074b4285bc28a9dbfb24b6351bcf2d23c3f99a9dd63b5a21503"
 
   url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v#{version}/private-ai-proxy-#{version}-macos-#{arch}.dmg"
   name "Private AI Proxy"
