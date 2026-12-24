@@ -36,6 +36,4 @@ Upgrade either installation with `brew upgrade`; add `--cask` for the desktop ap
 
 ## Intel Macs
 
-Homebrew treats all Intel macOS setups as Tier 3 since September 2026, as announced in [Homebrew 6.0.0](https://brew.sh/2026/06/11/homebrew-6.0.0/) and confirmed in [Homebrew 7.0.0](https://brew.sh/2026/09/13/homebrew-7.0.0/).
-
-The cask and formula still ship x64 builds, which are signed, notarized, and smoke-tested in the [Private AI Gateway release pipeline](https://github.com/Dstack-TEE/private-ai-gateway/blob/main/.github/workflows/desktop-native.yml). The tap's CI no longer installs them on Intel, and Homebrew support on Intel Macs is best-effort.
+On macOS, the cask and formula support Apple silicon only. 0.16.0 is the last Private AI Proxy release for Intel Macs. Install it from [GitHub Releases](https://github.com/Dstack-TEE/private-ai-gateway/releases/tag/desktop-v0.16.0) or with the native script and `--version 0.16.0`, as described in the [install guide](https://github.com/Dstack-TEE/private-ai-gateway/blob/main/docs/private-ai-proxy-install.md). It gets no further updates.

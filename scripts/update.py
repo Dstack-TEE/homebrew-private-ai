@@ -79,24 +79,20 @@ def formula(version: str, checksums: dict[str, str]) -> str:
     release_url = f"https://github.com/{REPOSITORY}/releases/download/desktop-v{version}"
     assets = {
         platform: f"private-ai-proxy-cli-{version}-{platform}.tar.gz"
-        for platform in ("macos-arm64", "macos-x64", "linux-arm64", "linux-x64")
+        for platform in ("macos-arm64", "linux-arm64", "linux-x64")
     }
     hashes = {platform: require(checksums, filename) for platform, filename in assets.items()}
     flag = uninstall_flag(version)
     return f'''class PrivateAiProxy < Formula
   desc "Local proxy and CLI for Attested Confidential Inference"
   homepage "https://github.com/{REPOSITORY}"
+  url "{release_url}/{assets['macos-arm64']}"
   version "{version}"
+  sha256 "{hashes['macos-arm64']}"
   license "Apache-2.0"
 
   on_macos do
-    if Hardware::CPU.arm?
-      url "{release_url}/{assets['macos-arm64']}"
-      sha256 "{hashes['macos-arm64']}"
-    else
-      url "{release_url}/{assets['macos-x64']}"
-      sha256 "{hashes['macos-x64']}"
-    end
+    depends_on arch: :arm64
   end
 
   on_linux do
@@ -138,17 +134,13 @@ end
 
 
 def cask(version: str, checksums: dict[str, str]) -> str:
-    arm_asset = f"private-ai-proxy-{version}-macos-arm64.dmg"
-    intel_asset = f"private-ai-proxy-{version}-macos-x64.dmg"
+    asset = f"private-ai-proxy-{version}-macos-arm64.dmg"
     flag = uninstall_flag(version)
     return f'''cask "private-ai-proxy" do
-  arch arm: "arm64", intel: "x64"
-
   version "{version}"
-  sha256 arm:   "{require(checksums, arm_asset)}",
-         intel: "{require(checksums, intel_asset)}"
+  sha256 "{require(checksums, asset)}"
 
-  url "https://github.com/{REPOSITORY}/releases/download/desktop-v#{{version}}/private-ai-proxy-#{{version}}-macos-#{{arch}}.dmg"
+  url "https://github.com/{REPOSITORY}/releases/download/desktop-v#{{version}}/private-ai-proxy-#{{version}}-macos-arm64.dmg"
   name "Private AI Proxy"
   desc "Local verified proxy for private AI applications"
   homepage "https://redpill.ai/private-ai-proxy"
@@ -158,7 +150,8 @@ def cask(version: str, checksums: dict[str, str]) -> str:
   end
 
   auto_updates true
-  depends_on macos: :ventura
+  depends_on arch: :arm64
+  depends_on macos: :sonoma
 
   app "Private AI Proxy.app"
 
