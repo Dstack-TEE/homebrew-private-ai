@@ -1,11 +1,8 @@
 cask "private-ai-proxy" do
-  arch arm: "arm64", intel: "x64"
+  version "0.16.0"
+  sha256 "c4b25f613b31fd0a24c6d4bd54ac935c78032a1c60bb9818849219e49e29eb7e"
 
-  version "0.15.0"
-  sha256 arm:   "53209cefea2f13b27eb2dfaa2655047a345d5cad66cab7a2b1a137c1508c5183",
-         intel: "9d9ab4912a72b074b4285bc28a9dbfb24b6351bcf2d23c3f99a9dd63b5a21503"
-
-  url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v#{version}/private-ai-proxy-#{version}-macos-#{arch}.dmg"
+  url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v#{version}/private-ai-proxy-#{version}-macos-arm64.dmg"
   name "Private AI Proxy"
   desc "Local verified proxy for private AI applications"
   homepage "https://redpill.ai/private-ai-proxy"
@@ -15,7 +12,8 @@ cask "private-ai-proxy" do
   end
 
   auto_updates true
-  depends_on macos: :ventura
+  depends_on arch: :arm64
+  depends_on macos: :sonoma
 
   app "Private AI Proxy.app"
 
