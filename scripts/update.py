@@ -86,13 +86,12 @@ def formula(version: str, checksums: dict[str, str]) -> str:
     return f'''class PrivateAiProxy < Formula
   desc "Local proxy and CLI for Attested Confidential Inference"
   homepage "https://github.com/{REPOSITORY}"
+  url "{release_url}/{assets['macos-arm64']}"
   version "{version}"
+  sha256 "{hashes['macos-arm64']}"
   license "Apache-2.0"
 
   on_macos do
-    url "{release_url}/{assets['macos-arm64']}"
-    sha256 "{hashes['macos-arm64']}"
-
     depends_on arch: :arm64
   end
 

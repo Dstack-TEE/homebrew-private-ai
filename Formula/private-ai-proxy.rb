@@ -1,13 +1,12 @@
 class PrivateAiProxy < Formula
   desc "Local proxy and CLI for Attested Confidential Inference"
   homepage "https://github.com/Dstack-TEE/private-ai-gateway"
+  url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.16.0/private-ai-proxy-cli-0.16.0-macos-arm64.tar.gz"
   version "0.16.0"
+  sha256 "7ce943bf5f34956b72526eb811124efd877b2a55dce8c9070d041feaa448c532"
   license "Apache-2.0"
 
   on_macos do
-    url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.16.0/private-ai-proxy-cli-0.16.0-macos-arm64.tar.gz"
-    sha256 "7ce943bf5f34956b72526eb811124efd877b2a55dce8c9070d041feaa448c532"
-
     depends_on arch: :arm64
   end
 
