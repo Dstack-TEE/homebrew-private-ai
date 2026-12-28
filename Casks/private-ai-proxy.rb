@@ -1,6 +1,6 @@
 cask "private-ai-proxy" do
-  version "0.16.0"
-  sha256 "c4b25f613b31fd0a24c6d4bd54ac935c78032a1c60bb9818849219e49e29eb7e"
+  version "0.17.0"
+  sha256 "5f765013a48740505ee4ac6e04536e950aedc72dc281783c1598952fb9a487d5"
 
   url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v#{version}/private-ai-proxy-#{version}-macos-arm64.dmg"
   name "Private AI Proxy"
