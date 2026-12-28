@@ -1,9 +1,9 @@
 class PrivateAiProxy < Formula
   desc "Local proxy and CLI for Attested Confidential Inference"
   homepage "https://github.com/Dstack-TEE/private-ai-gateway"
-  url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.16.0/private-ai-proxy-cli-0.16.0-macos-arm64.tar.gz"
-  version "0.16.0"
-  sha256 "7ce943bf5f34956b72526eb811124efd877b2a55dce8c9070d041feaa448c532"
+  url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.17.0/private-ai-proxy-cli-0.17.0-macos-arm64.tar.gz"
+  version "0.17.0"
+  sha256 "c91d7597b893af39e3247cc052a41d49379533f8fe88cb40b608a9060823bfaa"
   license "Apache-2.0"
 
   on_macos do
@@ -12,11 +12,11 @@ class PrivateAiProxy < Formula
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.16.0/private-ai-proxy-cli-0.16.0-linux-arm64.tar.gz"
-      sha256 "1d17b87eebaff11180c470f93f792a383b780815a4d9960dc4d1d2017767b010"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.17.0/private-ai-proxy-cli-0.17.0-linux-arm64.tar.gz"
+      sha256 "dbe48f19cbad8b64e4bc87e4758f44d94c60c8610fe135534b98d0d6ecd32ac6"
     else
-      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.16.0/private-ai-proxy-cli-0.16.0-linux-x64.tar.gz"
-      sha256 "8031775e7b9a690ebfc1ac7fe5fe3313a626b28a5acdc1b81d4c0aaffbd0b918"
+      url "https://github.com/Dstack-TEE/private-ai-gateway/releases/download/desktop-v0.17.0/private-ai-proxy-cli-0.17.0-linux-x64.tar.gz"
+      sha256 "c76340994d185bcdcdc2fae4e7f63634eb66d25fe60bd64bee28bee97ae82eb0"
     end
   end
 
